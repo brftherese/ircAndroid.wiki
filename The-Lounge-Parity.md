@@ -8,7 +8,7 @@ Last updated: 2025-11-26
 
 ### Android Client Highlights
 
-- Compose-based UI (`MainActivity.kt`) with multi-buffer chat, sidebar navigation, mentions drawer, slash commands, moderation menus, search, quiet hours, and notifications.
+- Compose-based UI (`MainActivity.kt`) with multi-buffer chat, sidebar navigation, mentions drawer, slash commands, moderation menus, search, quiet hours, notifications, and cached link previews.
 - DataStore helpers (`Prefs.kt`, `MentionsStore.kt`, `NetworkProfilesStore.kt`) persist identity, highlights, and multi-network profiles.
 - Room (`ChatDatabase`, `ScrollbackStore`) mirrors scrollback with a 30-day / 5k-row cap per buffer.
 - Full-screen settings sheet covering identity, highlights/ignores, NickServ/SASL, quiet hours, and typography, plus NickServ Identify/Register helpers.
@@ -33,7 +33,7 @@ Last updated: 2025-11-26
 | --- | --- | --- | --- |
 | Mentions drawer/badges | `client/components/Mentions.vue`, `client/js/store/mentions.js` | ✅ Done | Compose mentions drawer + persisted highlights mimic upstream behavior. |
 | Buffer unread markers | `client/components/Buffer.vue` | ✅ Done | Scroll markers + dividers implemented. |
-| Link previews | `client/js/plugins/preview.js` | ✅ Done | Client-side previews without caching. |
+| Link previews | `client/js/plugins/preview.js` | ✅ Done | Client-side previews plus a 10-minute cache; still lacks policy toggles/media viewer. |
 | Multi-network profiles | `client/components/NetworkForm.vue` | ⚠️ Partial | Profiles saved but only one live connection at a time. |
 | Always-on host/auth | `server/server.ts`, `clientManager.ts` | ⚠️ Partial | Foreground service handles single user; no multi-user daemon. |
 | Server-side history | `server/plugins/messageStorage/*` | ⚠️ Partial | Local Room mirror + CHATHISTORY replay; no shared backend sync. |
@@ -59,7 +59,7 @@ Last updated: 2025-11-26
 ### Link Previews
 
 - **Upstream:** Server plugin fetches metadata and pushes `msg.previews` to the client.
-- **Android:** `LinkPreview.kt` fetches metadata on-device with size/time limits; needs caching/settings parity.
+- **Android:** `LinkPreview.kt` fetches metadata on-device with size/time limits and now shares a 10-minute LRU cache so repeated URLs do not immediately re-fetch; policy toggles and media viewer parity still pending.
 
 ### Multi-Network Profiles
 
@@ -77,7 +77,7 @@ Last updated: 2025-11-26
 2. **Server-authoritative history** – explore syncing Room store with a Lounge backend or providing export/import.
 3. **Push notification relay** – consider FCM or bridging to Lounge `webpush` plugin for offline alerts.
 4. **File uploads/media viewer** – spec share-sheet uploads and inline media viewer aligned with Lounge’s uploader plugin.
-5. **Prefetch/storage policies** – add preview toggles, caching, and size caps inspired by `defaults/config.js`.
+5. **Prefetch/storage policies** – add preview toggles, persistence, and tighter size caps inspired by `defaults/config.js` (runtime cache already in place).
 6. **Theme & plugin support** – add user-selectable palettes and an extension surface.
 7. **Advanced network features** – expose WEBIRC, identd/oidentd, STS, lockNetwork, etc.
 8. **Account management** – determine approach for multi-user credentials or rely on server auth only.
@@ -88,7 +88,7 @@ Last updated: 2025-11-26
 | --- | --- | --- | --- |
 | TL-01 | Persist scrollback locally | ✅ Done | Room-based cache with pruning. |
 | TL-02 | Multi-network simultaneous sessions | Todo | Requires multi-socket refactor. |
-| TL-03 | Configurable link preview policy | Todo | Hook settings into preview fetcher. |
+| TL-03 | Configurable link preview policy | Todo | Runtime caching done; still need settings and policy controls. |
 | TL-04 | File upload/share-sheet | Todo | Needs uploader endpoint contract. |
 | TL-05 | Push/relay notifications | In progress | Design FCM + Lounge bridge. |
 | TL-06 | Theme presets | In progress | Force-light done; more palettes needed. |
