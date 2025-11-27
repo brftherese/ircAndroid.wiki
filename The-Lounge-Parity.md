@@ -16,7 +16,7 @@ Last updated: 2025-11-26
 - Orientation resilience via `rememberSaveable` so connection form, active buffer, and composer survive rotations.
 - Service/PM buffer chips include an inline close action like The Lounge.
 - `draft/chathistory` replay fetches missed messages on reconnect.
-- Link previews rendered client-side via `LinkPreview.kt`.
+- Link previews rendered client-side via `LinkPreview.kt`, including Open Graph thumbnails, a pinch-to-zoom media viewer, and a 10-minute cache with Settings toggle/cache clear controls.
 - `ConnectionService.kt` keeps the IRC socket running in a foreground service with a persistent notification.
 
 ### The Lounge Highlights
@@ -33,7 +33,7 @@ Last updated: 2025-11-26
 | --- | --- | --- | --- |
 | Mentions drawer/badges | `client/components/Mentions.vue`, `client/js/store/mentions.js` | ✅ Done | Compose mentions drawer + persisted highlights mimic upstream behavior. |
 | Buffer unread markers | `client/components/Buffer.vue` | ✅ Done | Scroll markers + dividers implemented. |
-| Link previews | `client/js/plugins/preview.js` | ✅ Done | Client-side previews plus a 10-minute cache; still lacks policy toggles/media viewer. |
+| Link previews | `client/js/plugins/preview.js` | ✅ Done | Compose cards show OG thumbnails, tap-to-open media viewer, Settings toggle, and cache clear action (first URL per message for now). |
 | Multi-network profiles | `client/components/NetworkForm.vue` | ⚠️ Partial | Profiles saved but only one live connection at a time. |
 | Always-on host/auth | `server/server.ts`, `clientManager.ts` | ⚠️ Partial | Foreground service handles single user; no multi-user daemon. |
 | Server-side history | `server/plugins/messageStorage/*` | ⚠️ Partial | Local Room mirror + CHATHISTORY replay; no shared backend sync. |
@@ -59,7 +59,7 @@ Last updated: 2025-11-26
 ### Link Previews
 
 - **Upstream:** Server plugin fetches metadata and pushes `msg.previews` to the client.
-- **Android:** `LinkPreview.kt` fetches metadata on-device with size/time limits and now shares a 10-minute LRU cache so repeated URLs do not immediately re-fetch; policy toggles and media viewer parity still pending.
+- **Android:** `LinkPreview.kt` fetches metadata on-device with size/time limits, caches results in a 10-minute LRU store, exposes a Settings toggle with cache clear button, and surfaces OG thumbnails that open a pinch-to-zoom media viewer. Remaining gaps: persistent/disk cache and multi-preview-per-message support.
 
 ### Multi-Network Profiles
 
@@ -76,8 +76,8 @@ Last updated: 2025-11-26
 1. **Always-on multi-user host** – need daemon/back-end integration to rival Lounge’s Node service.
 2. **Server-authoritative history** – explore syncing Room store with a Lounge backend or providing export/import.
 3. **Push notification relay** – consider FCM or bridging to Lounge `webpush` plugin for offline alerts.
-4. **File uploads/media viewer** – spec share-sheet uploads and inline media viewer aligned with Lounge’s uploader plugin.
-5. **Prefetch/storage policies** – add preview toggles, persistence, and tighter size caps inspired by `defaults/config.js` (runtime cache already in place).
+4. **File uploads/media proxy** – spec share-sheet uploads and align with Lounge’s uploader plugin (media viewer landed, uploads still open).
+5. **Prefetch/storage policies** – need disk-backed cache, per-network caps, and multi-link previews even though in-memory caching + toggles shipped.
 6. **Theme & plugin support** – add user-selectable palettes and an extension surface.
 7. **Advanced network features** – expose WEBIRC, identd/oidentd, STS, lockNetwork, etc.
 8. **Account management** – determine approach for multi-user credentials or rely on server auth only.
@@ -88,7 +88,7 @@ Last updated: 2025-11-26
 | --- | --- | --- | --- |
 | TL-01 | Persist scrollback locally | ✅ Done | Room-based cache with pruning. |
 | TL-02 | Multi-network simultaneous sessions | Todo | Requires multi-socket refactor. |
-| TL-03 | Configurable link preview policy | Todo | Runtime caching done; still need settings and policy controls. |
+| TL-03 | Configurable link preview policy | ✅ Done | Link previews toggle + cache clear landed; future stretch: per-network caps/persistent storage. |
 | TL-04 | File upload/share-sheet | Todo | Needs uploader endpoint contract. |
 | TL-05 | Push/relay notifications | In progress | Design FCM + Lounge bridge. |
 | TL-06 | Theme presets | In progress | Force-light done; more palettes needed. |

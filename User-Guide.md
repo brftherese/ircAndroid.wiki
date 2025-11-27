@@ -43,6 +43,13 @@ This page explains how to install IRC Android, connect to your favorite networks
 - Adjust the **Font scale** and toggle the **Compact layout** to fit more lines on tablets or large phones.
 - Additional themes are on the roadmap in `TODO.md` (parity backlog).
 
+## Link Previews & Media Viewer
+
+- When someone posts a link, the first URL in the message unfurls into a card that shows the host, title, description, and (when available) the Open Graph thumbnail.
+- Tap the thumbnail to launch a full-screen media viewer with pinch-to-zoom and pan support so you can inspect images without leaving the chat.
+- Visit **Settings → Link previews** to disable previews entirely or tap **Clear cached previews** if you want to flush the 10-minute in-memory cache.
+- Cards always include the original link target; tapping outside the thumbnail opens the site in your browser.
+
 ## Troubleshooting
 
 | Symptom | Fix |
