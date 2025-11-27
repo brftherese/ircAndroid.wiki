@@ -129,9 +129,10 @@ Workflow steps:
 1. Install Temurin 17 + Android SDK.
 2. Accept licenses and install build-tools/platform-tools.
 3. Decode keystore + create `local.properties` from secrets.
-4. Run `./gradlew assembleRelease`.
-5. Upload APK + SHA256 as artifacts and GitHub Release assets.
-6. When `workflow_dispatch`, retag/push the supplied tag.
+4. Run `./gradlew testDebugUnitTest` and `./gradlew lint`; any failure aborts the workflow.
+5. Run `./gradlew assembleRelease bundleRelease` to produce both artifacts.
+6. Upload the APK/AAB plus their SHA256 files as workflow artifacts and GitHub Release assets.
+7. When `workflow_dispatch`, retag/push the supplied tag.
 
 Re-run via `workflow_dispatch` to rebuild an existing tag (e.g., after fixing secrets) without new commits.
 
