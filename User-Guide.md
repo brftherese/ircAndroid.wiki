@@ -22,6 +22,7 @@ This page explains how to install IRC Android, connect to your favorite networks
 - **Sidebar chips** show all buffers (status, channels, PMs) plus unread/highlight counts. Swipe in from the left edge or tap the hamburger icon to open it.
 - **Mentions drawer** lives behind the @ badge in the top bar and lists the last 100 highlights with jump-to-buffer shortcuts.
 - **Composer** accepts text or slash commands like `/join`, `/part`, `/msg`, `/whois`, `/search`, `/me`, `/raw`. Autocomplete appears for `/` commands and `@nick` mentions.
+- **Commands button** next to **Join** opens a command palette with validated templates for `/whois`, `/invite`, `/topic`, and `/ignore`. Fill the fields, then tap **Insert** to drop the command into the composer or **Send** to dispatch it immediately.
 - **Context menus** appear when you long-press usernames or chat rows, enabling moderation actions (op/deop/voice/kick/ban) if your nick has those modes.
 - **Dismissable service buffers**: Tap the × on Auth/NickServ/PM chips to hide them until new activity appears.
 

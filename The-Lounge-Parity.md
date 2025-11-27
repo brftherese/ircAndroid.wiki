@@ -17,6 +17,7 @@ Last updated: 2025-11-26
 - Service/PM buffer chips include an inline close action like The Lounge.
 - `draft/chathistory` replay fetches missed messages on reconnect.
 - Link previews rendered client-side via `LinkPreview.kt`, including Open Graph thumbnails, a pinch-to-zoom media viewer, and a 10-minute cache with Settings toggle/cache clear controls.
+- Command palette dialog inside `MainActivity.kt` mirrors The Lounge slash helpers with validated templates for `/whois`, `/invite`, `/topic`, and `/ignore`.
 - `ConnectionService.kt` keeps the IRC socket running in a foreground service with a persistent notification.
 
 ### The Lounge Highlights
@@ -40,6 +41,7 @@ Last updated: 2025-11-26
 | Web push/offline alerts | `server/plugins/webpush.ts` | ❌ Missing | Android only has local notifications. |
 | File uploads/media proxy | `server/plugins/uploader.ts` | ❌ Missing | No upload UI or proxy support yet. |
 | Prefetch policies/caching | `defaults/config.js` prefetch keys | ⚠️ Partial | Previews lack caching/toggles. |
+| Advanced command helpers | `client/components/Windows/Input.vue` slash helper UI | ⚠️ Partial | Command palette covers `/whois`, `/invite`, `/topic`, `/ignore`; `/notice`, `/away`, `/query`, and autocomplete tie-ins still pending. |
 | Themes/plugins | `client/components/Settings/Appearance.vue`, `server/plugins` | ❌ Missing | Single theme, no plugin surface. |
 | Advanced network plumbing | `defaults/config.js` (WEBIRC, identd, STS) | ❌ Missing | UI only exposes basic TLS/SASL options. |
 | User/account management | `server/command-line`, `defaults/config.js` | ❌ Missing | No multi-user auth flows in Android. |
